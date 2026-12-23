@@ -1,2 +1,4 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Every file is pinned by its SHA-256: git must never touch line endings (with
+# "text=auto" a Windows checkout would turn the .gii, .csv and .txt files into
+# CRLF).
+* -text
