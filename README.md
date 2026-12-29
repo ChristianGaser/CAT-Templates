@@ -27,7 +27,7 @@ archive per set. Unpacked into one directory, they give the folders above.
 
 | Archive | Size | T1Prep | CAT-Surface |
 |---|---|---|---|
-| `shooting_templates.tar.gz` | 42 MB | every segmentation | yes |
+| `shooting_templates.tar.gz` | 43 MB | every segmentation | yes |
 | `atlases_volumes.tar.gz` | 2 MB | every segmentation | yes |
 | `templates_volumes.tar.gz` | 20 MB | every segmentation | no |
 | `templates_surfaces_32k.tar.gz` | 13 MB | surfaces, viewer | yes |
@@ -47,10 +47,10 @@ changes: every change is a new release.
 1. Change the files. A new volume atlas needs `<name>.nii.gz`, `<name>.csv` and
    `<name>.txt`; a new surface atlas `lh.<name>.annot`, `rh.<name>.annot` and
    `lh.<name>.txt`. Add its license to [LICENSES.md](LICENSES.md).
-2. `tools/make_release.py 2027.01` writes the archives and their manifest
-   `templates.tsv` to `dist/2027.01/`.
-3. Commit, push, and create the GitHub release `2027.01` with every file in
-   `dist/2027.01/` as an asset.
+2. `tools/make_release.py <YYYY.MM>` writes the archives and their manifest
+   `templates.tsv` to `dist/<YYYY.MM>/`.
+3. Commit, push, and create the GitHub release `<YYYY.MM>` with every file in
+   `dist/<YYYY.MM>/` as an asset.
 4. Only then move the programs to it:
    - T1Prep: copy `templates.tsv` to `src/t1prep/data/templates.tsv`;
      `make release-check` confirms the downloads.
