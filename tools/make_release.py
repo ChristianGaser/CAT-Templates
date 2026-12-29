@@ -37,7 +37,7 @@ _MNI = "templates_MNI152NLin2009cAsym"
 
 #: The sets the MNI folder is split into; every other folder is a set
 MNI_SETS = (
-    "shooting_templates",  # geodesic shooting, unified segmentation
+    "shooting_templates",  # geodesic shooting, unified segmentation, blood vessels
     "atlases_volumes",  # labels with a region table (.csv) and their terms (.txt)
     "templates_volumes",  # the rest: head template, priors, 6Asym transforms
 )
@@ -62,8 +62,8 @@ def set_of(path: str) -> str:
     folder, name = path.split("/", 1)
     if folder != _MNI:
         return folder
-    if fnmatch.fnmatchcase(name, "Template_?_GS.nii.gz"):
-        return "shooting_templates"
+    if fnmatch.fnmatchcase(name, "Template_?_GS.nii.gz") or name == "cat_angiogram.nii.gz":
+        return "shooting_templates"  # what every segmentation of both programs reads
     stem = re.sub(r"\.(nii\.gz|csv|txt)$", "", name)
     return "atlases_volumes" if (ROOT / folder / f"{stem}.csv").is_file() else "templates_volumes"
 

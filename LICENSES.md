@@ -26,6 +26,7 @@ linked source decides.
 |---|---|
 | `Template_[0-4]_GS.nii.gz` | 555 subjects of the [IXI dataset](https://brain-development.org/ixi-dataset/) (CC BY-SA 3.0, whose adaptations have to stay under BY-SA 3.0 or later) |
 | `Template_05mm_bet.nii.gz` | the same template at 0.5 mm, as in [deepmriprep](https://github.com/wwu-mmll/deepmriprep) (MIT) |
+| `cat_angiogram.nii.gz` | how often there is a blood vessel at a place, from the angiograms of arteries and veins of the ten people of the [Midnight Scan Club](https://openneuro.org/datasets/ds000224) (CC0), warped to the template with their T1 and smoothed (FWHM 3.5 mm) |
 | `cat_bloodvessels.nii.gz` | CAT12's vessel prior, from angiographies of the IXI (CC BY-SA 3.0) and ICBM databases with tissue probability maps |
 | `?h.central.Template_T1.gii`, `?h.thickness.Template_T1`, `mesh.central.Template_T1.gii` | surfaces of the MNI152NLin2009cAsym average (© McConnell Brain Imaging Centre; use, copying and modification permitted with this notice) |
 | `?h.std_curv`, `fsavg.index2D_256x128.txt` | own measurements on the meshes below |
